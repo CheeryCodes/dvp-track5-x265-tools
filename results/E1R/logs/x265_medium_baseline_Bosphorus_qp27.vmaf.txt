@@ -1,0 +1,36 @@
+ffmpeg -hide_banner -f rawvideo -pix_fmt yuv420p -s 1920x1080 -r 120 -i /content/work/dec.yuv -f rawvideo -pix_fmt yuv420p -s 1920x1080 -r 120 -i /content/drive/MyDrive/dvp_project/data/Bosphorus_1920x1080_120fps_64f.yuv -frames:v 64 -lavfi [0:v][1:v]libvmaf=log_fmt=json:log_path=/content/work/vmaf.json:n_threads=2 -f null -
+
+
+[in#0/rawvideo @ 0x5abb0705d5c0] Stream #0: not enough frames to estimate rate; consider increasing probesize
+[in#0/rawvideo @ 0x5abb0705d5c0] Estimating duration from bitrate, this may be inaccurate
+Input #0, rawvideo, from '/content/work/dec.yuv':
+  Duration: 00:00:00.53, start: 0.000000, bitrate: 2985985 kb/s
+  Stream #0:0: Video: rawvideo (I420 / 0x30323449), yuv420p, 1920x1080, 2985984 kb/s, 120 tbr, 120 tbn
+[in#1/rawvideo @ 0x5abb07056840] Stream #0: not enough frames to estimate rate; consider increasing probesize
+[in#1/rawvideo @ 0x5abb07056840] Estimating duration from bitrate, this may be inaccurate
+Input #1, rawvideo, from '/content/drive/MyDrive/dvp_project/data/Bosphorus_1920x1080_120fps_64f.yuv':
+  Duration: 00:00:00.53, start: 0.000000, bitrate: 2985985 kb/s
+  Stream #1:0: Video: rawvideo (I420 / 0x30323449), yuv420p, 1920x1080, 2985984 kb/s, 120 tbr, 120 tbn
+Stream mapping:
+  Stream #0:0 (rawvideo) -> libvmaf
+  Stream #1:0 (rawvideo) -> libvmaf
+  libvmaf:default -> Stream #0:0 (wrapped_avframe)
+Press [q] to stop, [?] for help
+Output #0, null, to 'pipe:':
+  Metadata:
+    encoder         : Lavf63.21.100
+  Stream #0:0: Video: wrapped_avframe, yuv420p(progressive), 1920x1080, q=2-31, 200 kb/s, 120 fps, 120 tbn
+    Metadata:
+      encoder         : Lavc63.28.100 wrapped_avframe
+frame=   10 fps=0.0 q=-0.0 size=N/A time=00:00:00.08 bitrate=N/A speed=0.166x elapsed=0:00:00.50    
+frame=   19 fps= 19 q=-0.0 size=N/A time=00:00:00.15 bitrate=N/A speed=0.158x elapsed=0:00:01.00    
+frame=   27 fps= 18 q=-0.0 size=N/A time=00:00:00.22 bitrate=N/A speed=0.15x elapsed=0:00:01.50    
+frame=   35 fps= 17 q=-0.0 size=N/A time=00:00:00.29 bitrate=N/A speed=0.146x elapsed=0:00:02.00    
+frame=   41 fps= 16 q=-0.0 size=N/A time=00:00:00.34 bitrate=N/A speed=0.137x elapsed=0:00:02.50    
+frame=   47 fps= 16 q=-0.0 size=N/A time=00:00:00.39 bitrate=N/A speed=0.13x elapsed=0:00:03.00    
+frame=   53 fps= 15 q=-0.0 size=N/A time=00:00:00.44 bitrate=N/A speed=0.126x elapsed=0:00:03.50    
+frame=   57 fps= 14 q=-0.0 size=N/A time=00:00:00.47 bitrate=N/A speed=0.119x elapsed=0:00:04.00    
+frame=   63 fps= 14 q=-0.0 size=N/A time=00:00:00.52 bitrate=N/A speed=0.117x elapsed=0:00:04.50    
+[Parsed_libvmaf_0 @ 0x7fdfe0001d80] VMAF score: 89.710285
+[out#0/null @ 0x5abb07057f40] video:26KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=   64 fps= 13 q=-0.0 Lsize=N/A time=00:00:00.53 bitrate=N/A speed=0.109x elapsed=0:00:04.89    

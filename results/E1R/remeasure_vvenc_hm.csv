@@ -1,0 +1,9 @@
+experiment,encoder,seq,qp,psnr_yuv_stored,psnr_yuv_now,vmaf_stored,vmaf_now
+E1,vvenc,Beauty,32,38.3998,38.3998,70.5818,70.5818
+E1,vvenc,Bosphorus,32,40.9144,40.9144,82.1755,82.1755
+E1,vvenc,HoneyBee,32,41.7675,41.7675,89.0793,89.0793
+E1,vvenc,Jockey,32,40.9154,40.9154,93.5876,93.5876
+CTRL,hm,Beauty,32,38.2722,38.2722,68.3747,68.3747
+CTRL,hm,Bosphorus,32,39.79,39.79,78.1439,78.1439
+CTRL,hm,HoneyBee,32,40.8033,40.8033,84.881,84.881
+CTRL,hm,Jockey,32,40.3941,40.3941,91.1934,91.1934

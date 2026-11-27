@@ -10,11 +10,21 @@ import e1_core as c, e1_bd as bd
 
 METRICS = [('psnr_y', 'PSNR-Y'), ('psnr_yuv', 'PSNR-YUV'), ('vmaf', 'VMAF')]
 
-def load_all():
-    """All measured runs of E1, E2 and E3 in one table."""
+def load_all(use_e1r=True):
+    """All measured runs of E1, E2 and E3 in one table.
+    E1R repeats E1's x265 and SVT-AV1 runs with the FFmpeg build of E2 and E3
+    (E1 itself used an earlier build). When E1R exists and use_e1r is True,
+    its runs replace E1's runs of the same encoders, so that every x265 and
+    SVT-AV1 comparison is made within one build. VVenC does not come from
+    FFmpeg, so its E1 runs are kept."""
     parts = []
     e1 = f'{c.PROJ}/results/E1/e1_results.csv'
     df = pd.read_csv(e1); df = df[df.experiment == 'E1'].copy(); df['config'] = 'baseline'
+    e1r = f'{c.PROJ}/results/E1R/e1r_results.csv'
+    if use_e1r and os.path.exists(e1r):
+        rep = pd.read_csv(e1r)
+        df = df[~df.encoder.isin(rep.encoder.unique())]
+        parts.append(rep)
     parts.append(df)
     for exp in ['E2', 'E3']:
         p = f'{c.PROJ}/results/{exp}/{exp.lower()}_results.csv'

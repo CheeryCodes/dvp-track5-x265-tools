@@ -1,5 +1,5 @@
 compared,PSNR-Y %,PSNR-YUV %,VMAF %,sequences
 VVenC medium,-31.6,-33.94,-33.87,4
 VVenC medium GOP 16,-33.2,-35.22,-35.74,4
-x265 medium,66.25,72.4,53.92,4
+x265 medium,66.26,72.42,53.94,4
 SVT-AV1 preset 5,0.44,-4.19,-3.41,4

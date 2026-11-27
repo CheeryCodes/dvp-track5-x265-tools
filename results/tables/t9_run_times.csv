@@ -1,6 +1,6 @@
 experiment,encoder,runs,encoding hours
-E1,x265,16.0,0.08
-E1,svtav1,16.0,0.08
+E1R,x265,16.0,0.06
+E1R,svtav1,16.0,0.04
 E1,vvenc,16.0,0.81
 E2,x265,16.0,0.24
 E2,svtav1,16.0,0.09
@@ -8,4 +8,4 @@ E2,vvenc,16.0,0.34
 E3,x265,80.0,0.4
 CTRL,vvenc,16.0,0.82
 CTRL,hm,14.0,17.05
-all,,206.0,19.91
+all,,206.0,19.85

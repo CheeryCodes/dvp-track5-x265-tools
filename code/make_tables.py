@@ -58,6 +58,30 @@ def both(name, title, anchor, tests):
     return per, mean
 
 # ---------- tables ----------
+# t0: E1's x265 and SVT-AV1 runs (first FFmpeg build) against their repeat E1R (build of E2/E3)
+e1r_csv = ROOT / 'results' / 'E1R' / 'e1r_results.csv'
+if e1r_csv.exists():
+    old = a.load_all(use_e1r=False); old = old[old.experiment == 'E1']
+    new = pd.read_csv(e1r_csv); new['preset'] = new['preset'].astype(str)
+    k = ['encoder', 'preset', 'seq', 'qp']
+    m = old.merge(new, on=k, suffixes=('_E1', '_E1R'))
+    m['bytes E1R - E1'] = ((m.kbps_E1R - m.kbps_E1) * 1000 * (c.N / c.FPS) / 8).round().astype(int)
+    m['PSNR-YUV diff (dB)'] = (m.psnr_yuv_E1R - m.psnr_yuv_E1).round(4)
+    m['VMAF diff'] = (m.vmaf_E1R - m.vmaf_E1).round(4)
+    save('t0_E1_vs_E1R_runs', 'E1 runs (first FFmpeg build) against their repeat E1R (build of E2 and E3)',
+         m.set_index(k)[['kbps_E1', 'kbps_E1R', 'bytes E1R - E1', 'PSNR-YUV diff (dB)', 'VMAF diff']])
+    both_old = pd.concat([old.assign(config='first build'), new.assign(config='E1R')], ignore_index=True)
+    rows = []
+    for enc, pre in m[['encoder', 'preset']].drop_duplicates().itertuples(index=False):
+        per, mean = a.compare(both_old, (f'{enc} first build', enc, pre, 'first build'), [(f'{enc} {pre}: E1R vs E1', enc, pre, 'E1R')])
+        rows.append(mean)
+    sp = ROOT / 'results' / 'E1R' / 'same_pictures.csv'
+    if sp.exists():
+        t = pd.read_csv(sp)
+        save('t0_same_pictures', f'x265: E1 and E1R bitstreams identical once the SEI is removed? {int(t.same_pictures.sum())} of {len(t)}',
+             t.set_index(['seq', 'qp']))
+    if rows: save('t0_E1R_vs_E1_bdrate', 'BD-rate of the repeat E1R against E1, same encoder and preset (0 = same result)', pd.concat(rows))
+
 both('t1_reproduction_vs_HM', 'Reproduction: against HM 16.22 (paper Fig. 1: VVenC 1.0.0 medium ≈ -37 %)',
      HM, [V_MED, V_G16, X_MED, S1])
 both('t2_E1_vs_x265_medium', 'E1: three encoders against x265 medium', X_MED, [S1, V_MED])
@@ -84,6 +108,35 @@ if tcsv.exists():
     tt = pd.DataFrame({'mean s/frame': g.mean().round(3), 'min': g.min().round(3), 'max': g.max().round(3), 'runs': g.count()})
     tt['x x265 medium'] = (tt['mean s/frame'] / tt.loc[('x265', 'medium', 'baseline'), 'mean s/frame']).round(2)
     save('t8_timing', f'Encoding time, one session ({t.session.nunique()} session id), QP 32', tt)
+
+# t10: the same comparisons with the SEI bytes removed from the bit rate (check only)
+sei = []
+for exp in ['E1', 'E1R', 'E2', 'E3', 'CTRL']:
+    p = ROOT / 'results' / exp / 'sei_bytes.csv'
+    if p.exists(): sei.append(pd.read_csv(p).assign(experiment=exp))
+if sei:
+    sei = pd.concat(sei, ignore_index=True)
+    dn = df.merge(sei[['experiment', 'bitstream', 'sei_bytes']], on=['experiment', 'bitstream'], how='left')
+    missing = dn.sei_bytes.isna() & dn.encoder.isin(['x265', 'vvenc', 'hm'])
+    dn['sei_bytes'] = dn.sei_bytes.fillna(0)
+    has = dn.encoder.isin(['x265', 'vvenc', 'hm'])
+    sei_tab = dn[has].groupby('encoder', sort=False).sei_bytes.agg(['min', 'max', 'count'])
+    sei_tab['runs without a check'] = missing[has].groupby(dn.encoder[has], sort=False).sum()
+    save('t10_sei_bytes', 'SEI bytes per bitstream, by encoder', sei_tab)
+    dn['kbps'] = dn.kbps - dn.sei_bytes * 8 / (c.N / c.FPS) / 1000
+    checks = [('VVenC medium vs HM 16.22', HM, V_MED), ('x265 medium vs HM 16.22', HM, X_MED),
+              ('VVenC medium vs x265 medium', X_MED, V_MED), ('VVenC fast vs x265 slow', X_SLOW, V_FAST)] + \
+             [(f'E3 {cfg} vs x265 medium', X_MED, (cfg, 'x265', 'medium', cfg)) for cfg in d.ABLATIONS]
+    rows = []
+    for lab, anc, tst in checks:
+        p1, m1 = a.compare(df, anc, [(lab,) + tst[1:]]); p2, m2 = a.compare(dn, anc, [(lab,) + tst[1:]])
+        if m1.empty or m2.empty: continue
+        rows.append({'comparison': lab,
+                     'PSNR-Y % (mean), as reported': m1['PSNR-Y %'].iloc[0], 'PSNR-Y % (mean), without SEI': m2['PSNR-Y %'].iloc[0],
+                     'PSNR-YUV % (median), as reported': round(p1['PSNR-YUV %'].median(), 2),
+                     'PSNR-YUV % (median), without SEI': round(p2['PSNR-YUV %'].median(), 2),
+                     'VMAF % (median), as reported': round(p1['VMAF %'].median(), 2), 'VMAF % (median), without SEI': round(p2['VMAF %'].median(), 2)})
+    if rows: save('t10_without_sei', 'Check: BD-rate with the SEI bytes removed from the bit rate', pd.DataFrame(rows).set_index('comparison'))
 
 # total encoding time of every reported run (decoding and measuring not included)
 runs = df                                   # E1, E2, E3 and the control runs

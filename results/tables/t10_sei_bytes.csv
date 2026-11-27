@@ -1,0 +1,4 @@
+encoder,min,max,count,runs without a check
+x265,2288.0,2301.0,112,0
+vvenc,0.0,0.0,48,0
+hm,0.0,0.0,16,0

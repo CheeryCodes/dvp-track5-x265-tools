@@ -1,0 +1,3 @@
+encoder,kbps,psnr_y,psnr_yuv611,vmaf,sec_per_frame
+x265 medium,5019.3,38.26,38.67,77.15,0.2
+VVenC faster,2191.1,38.01,38.58,72.43,0.348

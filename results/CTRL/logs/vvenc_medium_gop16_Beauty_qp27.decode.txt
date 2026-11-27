@@ -1,0 +1,31 @@
+ffmpeg -y -hide_banner -i /content/drive/MyDrive/dvp_project/results/CTRL/bitstreams/vvenc_medium_gop16_Beauty_qp27.266 -frames:v 64 -f rawvideo -pix_fmt yuv420p10le /content/work/dec.yuv
+
+
+Input #0, vvc, from '/content/drive/MyDrive/dvp_project/results/CTRL/bitstreams/vvenc_medium_gop16_Beauty_qp27.266':
+  Duration: N/A, bitrate: N/A
+  Stream #0:0: Video: vvc (Main 10), yuv420p10le(tv), 1920x1080, 25 fps, 120 tbr, 1200k tbn
+Stream mapping:
+  Stream #0:0 -> #0:0 (vvc (native) -> rawvideo (native))
+Press [q] to stop, [?] for help
+Output #0, rawvideo, to '/content/work/dec.yuv':
+  Metadata:
+    encoder         : Lavf63.20.101
+  Stream #0:0: Video: rawvideo (Y3[11][10] / 0xA0B3359), yuv420p10le(tv, progressive), 1920x1080, q=2-31, 3732480 kb/s, 120 fps, 120 tbn
+    Metadata:
+      encoder         : Lavc63.28.100 rawvideo
+frame=    1 fps=0.0 q=-0.0 size=       0KiB time=00:00:00.00 bitrate=   0.0kbits/s speed=0.0165x elapsed=0:00:00.50    
+frame=    8 fps=8.0 q=-0.0 size=   42496KiB time=00:00:00.06 bitrate=5221882.4kbits/s speed=0.0664x elapsed=0:00:01.00    
+frame=   14 fps=9.3 q=-0.0 size=   78848KiB time=00:00:00.11 bitrate=5536465.5kbits/s speed=0.0775x elapsed=0:00:01.50    
+frame=   20 fps= 10 q=-0.0 size=  115200KiB time=00:00:00.16 bitrate=5662299.1kbits/s speed=0.0831x elapsed=0:00:02.00    
+frame=   27 fps= 11 q=-0.0 size=  157696KiB time=00:00:00.22 bitrate=5741536.1kbits/s speed=0.0898x elapsed=0:00:02.50    
+frame=   33 fps= 11 q=-0.0 size=  194304KiB time=00:00:00.27 bitrate=5788139.5kbits/s speed=0.0914x elapsed=0:00:03.00    
+frame=   40 fps= 11 q=-0.0 size=  236800KiB time=00:00:00.33 bitrate=5819602.6kbits/s speed=0.095x elapsed=0:00:03.50    
+frame=   47 fps= 12 q=-0.0 size=  279296KiB time=00:00:00.40 bitrate=5719982.1kbits/s speed=0.0997x elapsed=0:00:04.01    
+frame=   56 fps= 12 q=-0.0 size=  334080KiB time=00:00:00.46 bitrate=5864531.6kbits/s speed=0.103x elapsed=0:00:04.51    
+frame=   59 fps= 12 q=-0.0 size=  352256KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:05.01    
+frame=   59 fps= 11 q=-0.0 size=  352256KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:05.51    
+frame=   59 fps=9.8 q=-0.0 size=  352256KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:06.01    
+frame=   59 fps=9.1 q=-0.0 size=  352256KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:06.51    
+frame=   59 fps=8.4 q=-0.0 size=  352256KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:07.01    
+[out#0/rawvideo @ 0x57be97b80400] video:388800KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.000000%
+frame=   64 fps=9.0 q=-0.0 Lsize=  388800KiB time=00:00:00.53 bitrate=5971971.7kbits/s speed=0.075x elapsed=0:00:07.11    

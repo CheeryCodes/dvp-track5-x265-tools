@@ -1,0 +1,3 @@
+compared,PSNR-Y %,PSNR-YUV %,VMAF %,sequences
+VVenC medium GOP 16 vs x265 medium,-60.27,-62.68,-58.82,4
+VVenC GOP 16 vs VVenC GOP 32,-2.23,-1.87,-2.6,4

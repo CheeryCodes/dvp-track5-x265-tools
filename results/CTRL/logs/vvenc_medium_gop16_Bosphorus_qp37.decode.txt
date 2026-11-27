@@ -1,0 +1,21 @@
+ffmpeg -y -hide_banner -i /content/drive/MyDrive/dvp_project/results/CTRL/bitstreams/vvenc_medium_gop16_Bosphorus_qp37.266 -frames:v 64 -f rawvideo -pix_fmt yuv420p10le /content/work/dec.yuv
+
+
+Input #0, vvc, from '/content/drive/MyDrive/dvp_project/results/CTRL/bitstreams/vvenc_medium_gop16_Bosphorus_qp37.266':
+  Duration: N/A, bitrate: N/A
+  Stream #0:0: Video: vvc (Main 10), yuv420p10le(tv), 1920x1080, 25 fps, 120 tbr, 1200k tbn
+Stream mapping:
+  Stream #0:0 -> #0:0 (vvc (native) -> rawvideo (native))
+Press [q] to stop, [?] for help
+Output #0, rawvideo, to '/content/work/dec.yuv':
+  Metadata:
+    encoder         : Lavf63.20.101
+  Stream #0:0: Video: rawvideo (Y3[11][10] / 0xA0B3359), yuv420p10le(tv, progressive), 1920x1080, q=2-31, 3732480 kb/s, 120 fps, 120 tbn
+    Metadata:
+      encoder         : Lavc63.28.100 rawvideo
+frame=    8 fps=0.0 q=-0.0 size=   42496KiB time=00:00:00.06 bitrate=5221882.4kbits/s speed=0.133x elapsed=0:00:00.50    
+frame=   23 fps= 23 q=-0.0 size=  133632KiB time=00:00:00.19 bitrate=5711537.9kbits/s speed=0.191x elapsed=0:00:01.00    
+frame=   36 fps= 24 q=-0.0 size=  212480KiB time=00:00:00.30 bitrate=5802120.5kbits/s speed= 0.2x elapsed=0:00:01.50    
+frame=   49 fps= 24 q=-0.0 size=  291584KiB time=00:00:00.40 bitrate=5849774.9kbits/s speed=0.204x elapsed=0:00:02.00    
+[out#0/rawvideo @ 0x5af5bb8eb2c0] video:388800KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.000000%
+frame=   64 fps= 26 q=-0.0 Lsize=  388800KiB time=00:00:00.53 bitrate=5971971.7kbits/s speed=0.22x elapsed=0:00:02.41    

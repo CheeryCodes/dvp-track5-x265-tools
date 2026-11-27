@@ -1,0 +1,25 @@
+ffmpeg -y -hide_banner -i /content/drive/MyDrive/dvp_project/results/CTRL/bitstreams/vvenc_medium_gop16_Jockey_qp27.266 -frames:v 64 -f rawvideo -pix_fmt yuv420p10le /content/work/dec.yuv
+
+
+Input #0, vvc, from '/content/drive/MyDrive/dvp_project/results/CTRL/bitstreams/vvenc_medium_gop16_Jockey_qp27.266':
+  Duration: N/A, bitrate: N/A
+  Stream #0:0: Video: vvc (Main 10), yuv420p10le(tv), 1920x1080, 25 fps, 120 tbr, 1200k tbn
+Stream mapping:
+  Stream #0:0 -> #0:0 (vvc (native) -> rawvideo (native))
+Press [q] to stop, [?] for help
+Output #0, rawvideo, to '/content/work/dec.yuv':
+  Metadata:
+    encoder         : Lavf63.20.101
+  Stream #0:0: Video: rawvideo (Y3[11][10] / 0xA0B3359), yuv420p10le(tv, progressive), 1920x1080, q=2-31, 3732480 kb/s, 120 fps, 120 tbn
+    Metadata:
+      encoder         : Lavc63.28.100 rawvideo
+frame=    1 fps=0.0 q=-0.0 size=       0KiB time=00:00:00.00 bitrate=   0.0kbits/s speed=0.0165x elapsed=0:00:00.50    
+frame=    8 fps=8.0 q=-0.0 size=   42496KiB time=00:00:00.06 bitrate=5221882.4kbits/s speed=0.0664x elapsed=0:00:01.00    
+frame=   14 fps=9.3 q=-0.0 size=   78848KiB time=00:00:00.11 bitrate=5536465.5kbits/s speed=0.0775x elapsed=0:00:01.50    
+frame=   21 fps= 10 q=-0.0 size=  121344KiB time=00:00:00.17 bitrate=5680286.0kbits/s speed=0.0873x elapsed=0:00:02.00    
+frame=   29 fps= 12 q=-0.0 size=  169984KiB time=00:00:00.24 bitrate=5762098.0kbits/s speed=0.0964x elapsed=0:00:02.50    
+frame=   37 fps= 12 q=-0.0 size=  218624KiB time=00:00:00.30 bitrate=5808550.5kbits/s speed=0.103x elapsed=0:00:03.00    
+frame=   45 fps= 13 q=-0.0 size=  267264KiB time=00:00:00.37 bitrate=5838471.2kbits/s speed=0.107x elapsed=0:00:03.50    
+frame=   52 fps= 13 q=-0.0 size=  309760KiB time=00:00:00.43 bitrate=5855898.2kbits/s speed=0.108x elapsed=0:00:04.01    
+[out#0/rawvideo @ 0x55c68855f140] video:388800KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.000000%
+frame=   64 fps= 14 q=-0.0 Lsize=  388800KiB time=00:00:00.53 bitrate=5971971.7kbits/s speed=0.12x elapsed=0:00:04.45    

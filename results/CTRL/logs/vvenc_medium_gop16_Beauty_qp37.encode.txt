@@ -1,0 +1,126 @@
+/usr/local/bin/vvencFFapp --preset medium -i /content/drive/MyDrive/dvp_project/data/Beauty_1920x1080_120fps_64f.yuv -s 1920x1080 --InputChromaFormat 420 --InputBitDepth 8 -fr 120 -f 64 -q 37 --PerceptQPA 0 --IntraPeriod 64 --GOPSize 16 --Threads 2 -b /content/drive/MyDrive/dvp_project/results/CTRL/bitstreams/vvenc_medium_gop16_Beauty_qp37.266.part
+
+vvencFFapp: VVenC, the Fraunhofer H.266/VVC Encoder, version 1.14.0 [Linux][GCC 13.3.0][64 bit][SIMD=AVX2]
+vvencFFapp [info]: started @ Mon Nov 16 06:49:23 2026
+vvenc [verbose]: Input File                             : /content/drive/MyDrive/dvp_project/data/Beauty_1920x1080_120fps_64f.yuv
+vvenc [verbose]: Bitstream File                         : /content/drive/MyDrive/dvp_project/results/CTRL/bitstreams/vvenc_medium_gop16_Beauty_qp37.266.part
+vvenc [verbose]: Real Format                            : 1920x1080  yuv420p  120 Hz  SDR  64 frames
+vvenc [verbose]: Frames                                 : encode 64 frames 
+vvenc [verbose]: Internal format                        : 1920x1080  120 Hz  SDR
+vvenc [verbose]: Threads                                : 2  (parallel frames: 2)
+vvenc [verbose]: Rate control                           : QP 37
+vvenc [verbose]: Perceptual optimization                : Disabled
+vvenc [verbose]: Intra period (keyframe)                : 64
+vvenc [verbose]: Decoding refresh type                  : CRA
+vvenc [verbose]: Sequence PSNR output                   : Linear average only
+vvenc [verbose]: Hexadecimal PSNR output                : Disabled
+vvenc [verbose]: Sequence MSE output                    : Disabled
+vvenc [verbose]: Frame MSE output                       : Disabled
+vvenc [verbose]: Cabac-zero-word-padding                : Enabled
+vvenc [verbose]: Frame index                            : 64 frames
+vvenc [verbose]: Profile                                : main_10
+vvenc [verbose]: Level                                  : 5
+vvenc [verbose]: CU size                                : 128
+vvenc [verbose]: Max TB size                            : 64
+vvenc [verbose]: Min CB size                            : 4
+vvenc [verbose]: Motion search range                    : 384
+vvenc [verbose]: QP                                     : 37
+vvenc [verbose]: Max dQP signaling subdiv               : 0
+vvenc [verbose]: Cb QP Offset (dual tree)               : 0 (0)
+vvenc [verbose]: Cr QP Offset (dual tree)               : 0 (0)
+vvenc [verbose]: GOP size                               : 16
+vvenc [verbose]: PicReordering                          : 1
+vvenc [verbose]: Input bit depth                        : (Y:8, C:8)
+vvenc [verbose]: MSB-extended bit depth                 : (Y:8, C:8)
+vvenc [verbose]: Internal bit depth                     : (Y:10, C:10)
+vvenc [verbose]: cu_chroma_qp_offset_subdiv             : -1
+vvenc [verbose]: log2_sao_offset_scale_luma             : 0
+vvenc [verbose]: log2_sao_offset_scale_chroma           : 0
+vvenc [verbose]: Cost function                          : Lossy coding
+vvenc [verbose]: Film grain analysis                    : 0
+
+vvenc [verbose]: CODING TOOL CFG: CTU128 QTMin44BTT21 IBD:1 SAO:1 ALF:1 (NonLinLuma:0 NonLinChr:0) CCALF:1 Tiles:-1x-1 Slices:1 WPP:0 WPP-Substreams:1 TMVP:1 DQ:1 SDH:0 CST:1 BDOF:1 DMVR:1 MTSImplicit:1 SBT:0 JCbCr:1 CabacInitPresent:0 AMVR:5 SMVD:3 LMCS:0 CIIP:0 MIP:1 AFFINE:4 (PROF:1, Type:1) MMVD:3 DisFracMMVD:1 SbTMVP:1 GPM:4 LFNST:1 MTS:0 ISP:3 TS:2 TSLog2MaxSize:4 useChromaTS:0 BDPCM:2 IBC:2 BCW:0 
+vvenc [verbose]: ENC. ALG. CFG: QPA:0 HAD:1 RDQ:1 RDQTS:1 ASR:1 MinSearchWindow:96 EDO:2 MCTF:2 BIM:1 
+vvenc [verbose]: PRE-ANALYSIS CFG: STA:1 LeadFrames:0 TrailFrames:0 
+vvenc [verbose]: FAST TOOL CFG: ECU:0 FEN:3 FDM:1 FastSearch:4 (SCC:2) LCTUFast:1 FastMrg:3 PBIntraFast:1 AMaxBT:0 FastQtBtEnc:1 ContentBasedFastQtbt:1 FastMIP:3 FastIntraTools:1 IntraEstDecBit:2 FastLocalDualTree:1 IntegerET:0 FastSubPel:1 ReduceFilterME:2 QtbttExtraFast:3 FastTTSplit:5 IBCFastMethod:3 FIM:0 ALFSpeed:0 QuantThr:4 SelectiveRDQO:0 
+vvenc [verbose]: RATE CONTROL CFG: RateControl:0 QP:37 LookAhead:0 FirstPassMode:0 
+vvenc [verbose]: PARALLEL PROCESSING CFG: NumThreads:2 MaxParallelFrames:2 IFP:0 (IFPLines:0) NumParallelGOPs:0 WppBitEqual:1 WF:0 
+
+POC    15 TId: 0 (IDR_W_RADL, I-SLICE, QP 34, TF 1)      57248 bits [Y 38.1003 dB    U 39.1131 dB    V 41.2147 dB] [ET     6 ] [L0 ] [L1 ]
+POC     7 TId: 1 (      RADL, B-SLICE, QP 41, TF 0)      16680 bits [Y 36.9728 dB    U 39.0174 dB    V 40.9067 dB] [ET    10 ] [L0 15 ] [L1 15 ]
+POC     3 TId: 2 (      RADL, B-SLICE, QP 44)             7696 bits [Y 36.0297 dB    U 38.8011 dB    V 40.6916 dB] [ET     5 ] [L0 7 15 ] [L1 7 15 ]
+POC     1 TId: 3 (      RADL, B-SLICE, QP 45)             4560 bits [Y 35.5837 dB    U 38.7382 dB    V 40.6501 dB] [ET     3 ] [L0 3 7 ] [L1 3 7 ]
+POC     0 TId: 4 (      RADL, B-SLICE, QP 46)             2416 bits [Y 35.2610 dB    U 38.7084 dB    V 40.6003 dB] [ET     1 ] [L0 1 ] [L1 1 ]
+POC     2 TId: 4 (      RADL, B-SLICE, QP 46)             1096 bits [Y 35.7377 dB    U 38.7792 dB    V 40.7040 dB] [ET     1 ] [L0 1 ] [L1 3 ]
+POC     5 TId: 3 (      RADL, B-SLICE, QP 45)             3056 bits [Y 36.3824 dB    U 38.9139 dB    V 40.8013 dB] [ET     3 ] [L0 3 7 ] [L1 7 15 ]
+POC     4 TId: 4 (      RADL, B-SLICE, QP 46)             1296 bits [Y 36.1076 dB    U 38.8710 dB    V 40.7695 dB] [ET     1 ] [L0 3 ] [L1 5 ]
+POC     6 TId: 4 (      RADL, B-SLICE, QP 46)             1664 bits [Y 36.5099 dB    U 38.9651 dB    V 40.8636 dB] [ET     1 ] [L0 5 ] [L1 7 ]
+POC    11 TId: 2 (      RADL, B-SLICE, QP 44)             5784 bits [Y 36.9097 dB    U 39.0799 dB    V 41.0820 dB] [ET     5 ] [L0 7 15 ] [L1 15 7 ]
+POC     9 TId: 3 (      RADL, B-SLICE, QP 45)             3400 bits [Y 36.7641 dB    U 39.0304 dB    V 41.0021 dB] [ET     2 ] [L0 7 11 ] [L1 11 15 ]
+POC     8 TId: 4 (      RADL, B-SLICE, QP 46)             1728 bits [Y 36.6781 dB    U 39.0338 dB    V 40.9487 dB] [ET     1 ] [L0 7 ] [L1 9 ]
+POC    10 TId: 4 (      RADL, B-SLICE, QP 46)             1768 bits [Y 36.7459 dB    U 39.0575 dB    V 41.0495 dB] [ET     1 ] [L0 9 ] [L1 11 ]
+POC    13 TId: 3 (      RADL, B-SLICE, QP 45)             3784 bits [Y 36.7552 dB    U 39.0626 dB    V 41.1227 dB] [ET     2 ] [L0 11 7 ] [L1 15 11 ]
+POC    12 TId: 4 (      RADL, B-SLICE, QP 46)             1256 bits [Y 36.6808 dB    U 39.0840 dB    V 41.1125 dB] [ET     1 ] [L0 11 ] [L1 13 ]
+POC    14 TId: 4 (      RADL, B-SLICE, QP 46)             1224 bits [Y 37.0031 dB    U 39.1141 dB    V 41.1650 dB] [ET     1 ] [L0 13 ] [L1 15 ]
+POC    31 TId: 0 (     TRAIL, B-SLICE, QP 38, TF 1)      29592 bits [Y 37.2409 dB    U 38.9647 dB    V 40.9804 dB] [ET     5 ] [L0 15 ] [L1 15 ]
+POC    23 TId: 1 (      STSA, B-SLICE, QP 41, TF 0)      12640 bits [Y 36.9076 dB    U 38.9823 dB    V 40.9681 dB] [ET     3 ] [L0 15 31 ] [L1 31 15 ]
+POC    19 TId: 2 (      STSA, B-SLICE, QP 44)             7288 bits [Y 36.4275 dB    U 38.9955 dB    V 40.9606 dB] [ET     3 ] [L0 15 23 ] [L1 23 31 ]
+POC    17 TId: 3 (      STSA, B-SLICE, QP 45)             4304 bits [Y 36.6834 dB    U 39.0614 dB    V 41.0814 dB] [ET     3 ] [L0 15 19 ] [L1 19 23 ]
+POC    16 TId: 4 (      STSA, B-SLICE, QP 46)             1176 bits [Y 36.9738 dB    U 39.0801 dB    V 41.1464 dB] [ET     2 ] [L0 15 ] [L1 17 ]
+POC    18 TId: 4 (      STSA, B-SLICE, QP 46)             1464 bits [Y 36.4276 dB    U 39.0505 dB    V 41.0197 dB] [ET     1 ] [L0 17 ] [L1 19 ]
+POC    21 TId: 3 (      STSA, B-SLICE, QP 45)             5160 bits [Y 36.2711 dB    U 38.9523 dB    V 40.9056 dB] [ET     4 ] [L0 19 15 ] [L1 23 31 ]
+POC    20 TId: 4 (      STSA, B-SLICE, QP 46)             1728 bits [Y 36.1884 dB    U 39.0012 dB    V 40.9565 dB] [ET     1 ] [L0 19 ] [L1 21 ]
+POC    22 TId: 4 (      STSA, B-SLICE, QP 46)             2320 bits [Y 36.3091 dB    U 38.9812 dB    V 40.9448 dB] [ET     1 ] [L0 21 ] [L1 23 ]
+POC    27 TId: 2 (      STSA, B-SLICE, QP 44)             7376 bits [Y 36.2416 dB    U 38.9184 dB    V 40.8746 dB] [ET     3 ] [L0 23 15 ] [L1 31 23 ]
+POC    25 TId: 3 (      STSA, B-SLICE, QP 45)             4584 bits [Y 36.3309 dB    U 38.9653 dB    V 40.9673 dB] [ET     2 ] [L0 23 15 ] [L1 27 31 ]
+POC    24 TId: 4 (      STSA, B-SLICE, QP 46)             2088 bits [Y 36.3596 dB    U 38.9731 dB    V 40.9465 dB] [ET     1 ] [L0 23 ] [L1 25 ]
+POC    26 TId: 4 (      STSA, B-SLICE, QP 46)             2096 bits [Y 36.0636 dB    U 38.9320 dB    V 40.9460 dB] [ET     1 ] [L0 25 ] [L1 27 ]
+POC    29 TId: 3 (      STSA, B-SLICE, QP 45)             4608 bits [Y 36.3109 dB    U 38.9254 dB    V 40.9237 dB] [ET     1 ] [L0 27 23 ] [L1 31 27 ]
+POC    28 TId: 4 (      STSA, B-SLICE, QP 46)             2008 bits [Y 36.0901 dB    U 38.9150 dB    V 40.9028 dB] [ET     1 ] [L0 27 ] [L1 29 ]
+POC    30 TId: 4 (      STSA, B-SLICE, QP 46)             1744 bits [Y 36.4345 dB    U 38.9659 dB    V 40.9519 dB] [ET     1 ] [L0 29 ] [L1 31 ]
+POC    47 TId: 0 (     TRAIL, B-SLICE, QP 38, TF 1)      23672 bits [Y 37.7956 dB    U 39.0226 dB    V 41.0450 dB] [ET     4 ] [L0 31 15 ] [L1 31 15 ]
+POC    39 TId: 1 (     TRAIL, B-SLICE, QP 41, TF 0)      11568 bits [Y 37.0174 dB    U 38.9622 dB    V 40.9218 dB] [ET     4 ] [L0 31 23 ] [L1 47 31 ]
+POC    35 TId: 2 (      STSA, B-SLICE, QP 44)             6328 bits [Y 36.5791 dB    U 38.9775 dB    V 40.9434 dB] [ET     3 ] [L0 31 23 ] [L1 39 47 ]
+POC    33 TId: 3 (      STSA, B-SLICE, QP 45)             3696 bits [Y 36.4548 dB    U 38.9587 dB    V 40.9300 dB] [ET     3 ] [L0 31 23 ] [L1 35 39 ]
+POC    32 TId: 4 (      STSA, B-SLICE, QP 46)             1696 bits [Y 36.4768 dB    U 38.9596 dB    V 40.9349 dB] [ET     1 ] [L0 31 ] [L1 33 ]
+POC    34 TId: 4 (      STSA, B-SLICE, QP 46)             1440 bits [Y 36.3407 dB    U 38.9529 dB    V 40.9366 dB] [ET     1 ] [L0 33 ] [L1 35 ]
+POC    37 TId: 3 (      STSA, B-SLICE, QP 45)             3680 bits [Y 36.5610 dB    U 38.9310 dB    V 40.9134 dB] [ET     2 ] [L0 35 31 ] [L1 39 47 ]
+POC    36 TId: 4 (      STSA, B-SLICE, QP 46)             1248 bits [Y 36.4160 dB    U 38.9396 dB    V 40.9244 dB] [ET     1 ] [L0 35 ] [L1 37 ]
+POC    38 TId: 4 (      STSA, B-SLICE, QP 46)             1176 bits [Y 36.5534 dB    U 38.9472 dB    V 40.9387 dB] [ET     1 ] [L0 37 ] [L1 39 ]
+POC    43 TId: 2 (      STSA, B-SLICE, QP 44)             7024 bits [Y 36.7797 dB    U 38.9620 dB    V 40.9283 dB] [ET     3 ] [L0 39 31 ] [L1 47 39 ]
+POC    41 TId: 3 (      STSA, B-SLICE, QP 45)             4320 bits [Y 36.7101 dB    U 38.9478 dB    V 40.9326 dB] [ET     2 ] [L0 39 31 ] [L1 43 47 ]
+POC    40 TId: 4 (      STSA, B-SLICE, QP 46)             1288 bits [Y 36.6147 dB    U 38.9732 dB    V 40.9523 dB] [ET     1 ] [L0 39 ] [L1 41 ]
+POC    42 TId: 4 (      STSA, B-SLICE, QP 46)             1552 bits [Y 36.4263 dB    U 38.9710 dB    V 40.9579 dB] [ET     2 ] [L0 41 ] [L1 43 ]
+POC    45 TId: 3 (      STSA, B-SLICE, QP 45)             4488 bits [Y 36.7956 dB    U 38.9931 dB    V 40.9651 dB] [ET     1 ] [L0 43 39 ] [L1 47 43 ]
+POC    44 TId: 4 (      STSA, B-SLICE, QP 46)             1832 bits [Y 36.4426 dB    U 38.9783 dB    V 40.9328 dB] [ET     1 ] [L0 43 ] [L1 45 ]
+POC    46 TId: 4 (      STSA, B-SLICE, QP 46)             1648 bits [Y 36.9354 dB    U 39.0189 dB    V 41.0139 dB] [ET     1 ] [L0 45 ] [L1 47 ]
+POC    63 TId: 0 (     TRAIL, B-SLICE, QP 38, TF 1)      21528 bits [Y 37.8693 dB    U 38.9860 dB    V 40.9898 dB] [ET     4 ] [L0 47 31 ] [L1 47 31 ]
+POC    55 TId: 1 (     TRAIL, B-SLICE, QP 41, TF 0)      12432 bits [Y 37.2884 dB    U 38.9594 dB    V 40.9407 dB] [ET     3 ] [L0 47 39 ] [L1 63 47 ]
+POC    51 TId: 2 (      STSA, B-SLICE, QP 44)             7384 bits [Y 36.9242 dB    U 38.9923 dB    V 40.9958 dB] [ET     5 ] [L0 47 39 ] [L1 55 63 ]
+POC    49 TId: 3 (      STSA, B-SLICE, QP 45)             4528 bits [Y 36.8400 dB    U 38.9887 dB    V 40.9911 dB] [ET     3 ] [L0 47 39 ] [L1 51 55 ]
+POC    48 TId: 4 (      STSA, B-SLICE, QP 46)             1624 bits [Y 36.9163 dB    U 39.0328 dB    V 41.0376 dB] [ET     1 ] [L0 47 ] [L1 49 ]
+POC    50 TId: 4 (      STSA, B-SLICE, QP 46)             1616 bits [Y 36.6436 dB    U 38.9961 dB    V 41.0053 dB] [ET     1 ] [L0 49 ] [L1 51 ]
+POC    53 TId: 3 (      STSA, B-SLICE, QP 45)             4024 bits [Y 36.8400 dB    U 38.9735 dB    V 40.9381 dB] [ET     2 ] [L0 51 47 ] [L1 55 63 ]
+POC    52 TId: 4 (      STSA, B-SLICE, QP 46)             1336 bits [Y 36.6195 dB    U 38.9767 dB    V 40.9802 dB] [ET     1 ] [L0 51 ] [L1 53 ]
+POC    54 TId: 4 (      STSA, B-SLICE, QP 46)             1544 bits [Y 36.8171 dB    U 38.9725 dB    V 40.9378 dB] [ET     1 ] [L0 53 ] [L1 55 ]
+POC    59 TId: 2 (      STSA, B-SLICE, QP 44)             5656 bits [Y 36.7570 dB    U 38.9021 dB    V 40.8466 dB] [ET     4 ] [L0 55 47 ] [L1 63 55 ]
+POC    57 TId: 3 (      STSA, B-SLICE, QP 45)             4056 bits [Y 36.6997 dB    U 38.9360 dB    V 40.8584 dB] [ET     2 ] [L0 55 47 ] [L1 59 63 ]
+POC    56 TId: 4 (      STSA, B-SLICE, QP 46)             1328 bits [Y 36.7902 dB    U 38.9739 dB    V 40.9364 dB] [ET     1 ] [L0 55 ] [L1 57 ]
+POC    58 TId: 4 (      STSA, B-SLICE, QP 46)             1360 bits [Y 36.5375 dB    U 38.9097 dB    V 40.8927 dB] [ET     1 ] [L0 57 ] [L1 59 ]
+POC    61 TId: 3 (      STSA, B-SLICE, QP 45)             3256 bits [Y 37.0559 dB    U 38.9592 dB    V 40.9325 dB] [ET     1 ] [L0 59 55 ] [L1 63 59 ]
+POC    60 TId: 4 (      STSA, B-SLICE, QP 46)             1400 bits [Y 36.7621 dB    U 38.9412 dB    V 40.8933 dB] [ET     1 ] [L0 59 ] [L1 61 ]
+POC    62 TId: 4 (      STSA, B-SLICE, QP 46)              960 bits [Y 37.2762 dB    U 38.9837 dB    V 41.0014 dB] [ET     1 ] [L0 61 ] [L1 63 ]
+vvenc [info]: stats: 100.0% frame= 64/64 fps=   0.5 avg_fps=   0.5 bitrate=   666.60 kbps avg_bitrate=   666.60 kbps elapsed= 00h:01m:59s left= 00h:00m:00s    
+
+vvenc [info]: stats summary: frame= 64/64 avg_fps= 0.5 avg_bitrate= 666.60 kbps
+vvenc [info]: stats summary: frame I:  1, kbps: 6869.76, AvgQP: 34.00
+vvenc [info]: stats summary: frame P:  0, kbps:     nan, AvgQP: nan
+vvenc [info]: stats summary: frame B: 63, kbps:  568.14, AvgQP: 44.79
+
+
+vvenc [info]:	Total Frames |   Bitrate     Y-PSNR    U-PSNR    V-PSNR    YUV-PSNR   
+vvenc [info]:	       64    a     666.6000   36.6409   38.9690   40.9455   37.4506
+
+vvencFFapp [info]: finished @ Mon Nov 16 06:51:22 2026
+vvencFFapp [info]: Total Time:      174.024 sec. [user]      119.021 sec. [elapsed]
+

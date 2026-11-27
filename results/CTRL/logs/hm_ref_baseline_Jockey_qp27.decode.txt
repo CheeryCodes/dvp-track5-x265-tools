@@ -1,0 +1,20 @@
+ffmpeg -y -hide_banner -i /content/drive/MyDrive/dvp_project/results/CTRL/bitstreams/hm_ref_baseline_Jockey_qp27.hevc -frames:v 64 -f rawvideo -pix_fmt yuv420p /content/work/dec.yuv
+
+
+Input #0, hevc, from '/content/drive/MyDrive/dvp_project/results/CTRL/bitstreams/hm_ref_baseline_Jockey_qp27.hevc':
+  Duration: N/A, bitrate: N/A
+  Stream #0:0: Video: hevc (Main), yuv420p(tv), 1920x1080, 25 fps, 1200k tbr, 1200k tbn
+Stream mapping:
+  Stream #0:0 -> #0:0 (hevc (native) -> rawvideo (native))
+Press [q] to stop, [?] for help
+Output #0, rawvideo, to '/content/work/dec.yuv':
+  Metadata:
+    encoder         : Lavf63.20.101
+  Stream #0:0: Video: rawvideo (I420 / 0x30323449), yuv420p(tv, progressive), 1920x1080, q=2-31, 622080 kb/s, 25 fps, 25 tbn
+    Metadata:
+      encoder         : Lavc63.28.100 rawvideo
+frame=    3 fps=0.0 q=-0.0 size=    5888KiB time=00:00:00.12 bitrate=401954.1kbits/s speed=0.238x elapsed=0:00:00.50    
+frame=   24 fps= 24 q=-0.0 size=   69632KiB time=00:00:00.96 bitrate=594193.1kbits/s speed=0.955x elapsed=0:00:01.00    
+frame=   43 fps= 29 q=-0.0 size=  127488KiB time=00:00:01.80 bitrate=580212.1kbits/s speed= 1.2x elapsed=0:00:01.50    
+[out#0/rawvideo @ 0x5d2a65c77d80] video:194400KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.000000%
+frame=   64 fps= 32 q=-0.0 Lsize=  194400KiB time=00:00:02.56 bitrate=622080.0kbits/s speed= 1.3x elapsed=0:00:01.97    

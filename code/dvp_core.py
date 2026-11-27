@@ -36,7 +36,7 @@ def encode(encoder, preset, config, seq, qp, out, log):
         extra = '' if config == 'baseline' else ':' + ABLATIONS[config]
         cmd = ['ffmpeg', '-y', '-hide_banner', *base.raw_in(seq), '-frames:v', str(base.N),
                '-c:v', 'libx265', '-preset', preset,
-               '-x265-params', f'qp={qp}:{base.X265_RA}{extra}:scenecut=0', '-f', 'hevc', out]
+               '-x265-params', f'qp={qp}:{base.X265_RA}{extra}', '-f', 'hevc', out]
         # (later settings override earlier ones, so 'bframes=3' replaces 'bframes=7')
         return base.run(cmd, log)
     return base.encode(encoder, preset, seq, qp, out, log)

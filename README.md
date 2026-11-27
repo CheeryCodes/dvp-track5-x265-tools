@@ -33,7 +33,7 @@ python code/make_tables.py
 The tables are written to `results/tables/` (all of them in `results/tables/all_tables.md`) and the figures to `results/figures/`.
 
 **B. Re-encode one sequence and check the main table (about 30 minutes).**
-Open `notebooks/06_quick_check_honeybee.ipynb` in Google Colab (CPU runtime) and run all cells. It downloads the HoneyBee sequence, encodes it again with x265 medium and with each E3 ablation (24 encodes), and compares every bit rate, PSNR and VMAF value with the stored results, then recomputes HoneyBee's row of the ablation table. The encoders are deterministic, so the values match exactly.
+Open `notebooks/06_quick_check_honeybee.ipynb` in Google Colab (CPU runtime) and run all cells. It installs the FFmpeg build used for E1R, E2 and E3, downloads the HoneyBee sequence, encodes it again with x265 medium and with each E3 ablation (24 encodes), and compares every bit rate, PSNR and VMAF value with the stored results, then recomputes HoneyBee's row of the ablation table. The encoders are deterministic, so the values match exactly.
 
 ## Full path: every run (several hours on free Colab, resumable)
 
@@ -45,28 +45,37 @@ Each notebook stores its results in a `dvp_project/` folder on Google Drive and 
 | `02_E1_reproduction.ipynb` | 48 + calibration | `results/E1/` (x265 medium, SVT-AV1, VVenC medium) | 2 h |
 | `03_controls_HM_GOP16.ipynb` | 32 | `results/CTRL/` (HM 16.22, VVenC GOP 16) | 4 h |
 | `04_E2_E3.ipynb` | 128 + timing | `results/E2/`, `results/E3/`, `results/timing/` | 5 h |
+| `07_E1R_same_build.ipynb` | 32 + checks | `results/E1R/` (E1's x265 and SVT-AV1 runs repeated with the E2/E3 build; SEI bytes; VVenC and HM measured again) | 40 min |
 | `05_demo.ipynb` | 2 | the live demonstration (HoneyBee, QP 32, baseline and SAO off) | 3 min |
 
 Which notebook produces which table:
 
 | Table or figure (`results/`) | From the runs of |
 |---|---|
-| `t1_reproduction_vs_HM` | 02 and 03 |
-| `t2_E1_vs_x265_medium`, `fig_rd_*` | 02 (and 03 for the HM curve) |
-| `t3`–`t5` (E2), `fig_E2_time_vs_bdrate` | 02 and 04 |
+| `t0_*` (E1 against its repeat E1R) | 02 and 07 |
+| `t1_reproduction_vs_HM` | 02, 03 and 07 |
+| `t2_E1_vs_x265_medium`, `fig_rd_*` | 02 and 07 (and 03 for the HM curve) |
+| `t3`–`t5` (E2), `fig_E2_time_vs_bdrate` | 02, 04 and 07 |
 | `t6_GOP16_vs_GOP32` | 02 and 03 |
-| `t7_E3_ablation` (main table), `fig_E3_ablation` | 02 and 04 |
+| `t7_E3_ablation` (main table), `fig_E3_ablation` | 04 and 07 |
 | `t8_timing` | 04 (one Colab session) |
-| `t9_run_times` (encoding time of every reported run) | 02, 03, 04 |
+| `t9_run_times` (encoding time of every reported run) | 02, 03, 04, 07 |
+| `t10_*` (check: SEI bytes, and BD-rate without them) | 07 |
 
 ## Environment
 
 * Python packages: `requirements.txt` (NumPy, SciPy, pandas, Matplotlib, tabulate).
-* Codecs and tools, with the version recorded for every run:
-  * FFmpeg: the BtbN GPL Linux build (`ffmpeg-master-latest-linux64-gpl`), which provides x265, SVT-AV1, libvmaf and the VVC decoder. The exact FFmpeg, x265 and SVT-AV1 versions are in `results/E1/versions.txt`. E1 was run twice with FFmpeg builds of different dates and gave identical bit rates, PSNR and VMAF.
+* Codecs and tools. x265 and SVT-AV1 come from the BtbN FFmpeg GPL Linux builds. The notebooks first downloaded the newest build in each session, so two builds produced the reported x265 and SVT-AV1 runs:
+
+  | Runs | FFmpeg build | x265 | SVT-AV1 |
+  |---|---|---|---|
+  | E1 (`results/E1`) | N-128406-g1fe6854fd9, 4 Nov 2026 | 4.3+73-5143a2a0 | v4.2.0-210-gf2c3fb786 |
+  | E1R, E2, E3, timing | N-129219-g359c825152, 22 Nov 2026 (`autobuild-2026-11-22-12-36`) | 4.3+115-217c4f9b | v4.3.0-152-g5fdf6b2f3 |
+
+  The tables use E1R, the repeat of E1's x265 and SVT-AV1 runs with the second build (notebook 07), so every x265 and SVT-AV1 comparison is made within one build; `t0_*` compares E1 with E1R. The second build is kept as a release of this repository (`ffmpeg-build-2026-11-22`) because the BtbN project deletes older daily builds; notebooks 05, 06 and 07 install it from there. The control runs used the build of 17 Nov 2026 (N-129000-g64f6bcffaf) only for decoding and VMAF. The versions recorded in each session are in `results/E1/versions.txt`, `results/E1R/versions.txt` and the first lines of the logs.
   * VVenC v1.14.0 (git tag `v1.14.0`, https://github.com/fraunhoferhhi/vvenc), built by the notebooks.
   * HM 16.22 (git tag `HM-16.22`, https://vcgit.hhi.fraunhofer.de/jvet/HM), built by notebook 03.
-  * VMAF model `vmaf_v0.6.1` (the libvmaf default).
+* VMAF model `vmaf_v0.6.1` (the libvmaf default).
 * Machine: Google Colab, free CPU runtime (2 threads).
 
 ## Protocol and configuration of every run
@@ -75,6 +84,7 @@ Which notebook produces which table:
 * Random access, constant QP 22, 27, 32, 37 (SVT-AV1: calibrated QPs in `results/E1/svt_choice.json`), one intra picture per clip.
 * Exact encoder settings: `code/e1_core.py` (`encode`, `X265_RA`), `code/dvp_core.py` (`ABLATIONS`), `code/ctrl_core.py`. Every run's full command line is the first line of its log in `results/*/logs/`.
 * Metrics: PSNR per frame averaged over frames, PSNR-YUV = (6 Y + U + V) / 8, VMAF; BD-rate with PCHIP interpolation over the overlapping quality range (`code/e1_bd.py`).
+* Bit rate: the size of the whole bitstream (IVF container headers removed for SVT-AV1). x265 also writes its version and option list into each bitstream as an SEI message (about 2.3 kB per clip); `t10_*` repeats the main comparisons without these bytes (`code/headers.py`).
 * Randomness: none. The encoders are deterministic; no random seed is involved.
 * Bitstreams are not stored (they are regenerated exactly by the notebooks).
 
@@ -82,3 +92,5 @@ Which notebook produces which table:
 
 My code is under the MIT License (`LICENSE`). The following are used, not included, each under its own license:
 VVenC (Fraunhofer HHI), HM (JVET / Fraunhofer HHI), x265, SVT-AV1, FFmpeg and the BtbN FFmpeg builds, libvmaf (Netflix), and the UVG dataset (Ultra Video Group, Tampere University; https://ultravideo.fi).
+
+The release `ffmpeg-build-2026-11-22` of this repository is an unmodified copy of the BtbN FFmpeg GPL build `ffmpeg-N-129219-g359c825152-linux64-gpl` (GPL). Its source: FFmpeg commit `359c825152`, built with the scripts of https://github.com/BtbN/FFmpeg-Builds at tag `autobuild-2026-11-22-12-36`, which fix the version of every included library.

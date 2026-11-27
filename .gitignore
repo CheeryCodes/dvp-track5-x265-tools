@@ -1,0 +1,5 @@
+*.yuv
+*.7z
+**/bitstreams/
+*.part
+__pycache__/

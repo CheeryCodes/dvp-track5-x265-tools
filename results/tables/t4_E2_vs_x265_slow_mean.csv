@@ -1,0 +1,3 @@
+compared,PSNR-Y %,PSNR-YUV %,VMAF %,sequences
+VVenC medium,-55.58,-59.17,-47.44,4
+VVenC fast,-49.34,-53.07,-40.41,4

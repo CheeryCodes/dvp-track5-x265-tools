@@ -1,0 +1,4 @@
+compared,PSNR-Y %,PSNR-YUV %,VMAF %,sequences
+x265: medium -> slow,-9.68,-7.87,-19.8,4
+SVT-AV1: 5 -> 4,-3.57,-3.67,-3.57,4
+VVenC: medium -> fast,14.16,14.94,13.86,4

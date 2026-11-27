@@ -1,0 +1,6 @@
+compared,PSNR-Y %,PSNR-YUV %,VMAF %,sequences
+x265 slow,-9.68,-7.87,-19.8,4
+SVT-AV1 preset 5,-39.2,-43.92,-36.63,4
+SVT-AV1 preset 4,-41.35,-45.95,-38.8,4
+VVenC medium,-59.34,-61.95,-57.73,4
+VVenC fast,-53.49,-56.12,-51.78,4

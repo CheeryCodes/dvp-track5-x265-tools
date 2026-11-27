@@ -1,0 +1,12 @@
+encoder,preset,config,mean s/frame,min,max,runs,x x265 medium
+x265,medium,baseline,0.235,0.223,0.249,4,1.0
+x265,slow,baseline,0.658,0.63,0.69,4,2.8
+svtav1,5,baseline,0.257,0.246,0.268,4,1.09
+svtav1,4,baseline,0.348,0.306,0.39,4,1.48
+vvenc,medium,baseline,2.573,2.446,2.706,4,10.95
+vvenc,fast,baseline,0.982,0.907,1.093,4,4.18
+x265,medium,no-deblock,0.22,0.185,0.251,4,0.94
+x265,medium,no-sao,0.203,0.181,0.252,4,0.86
+x265,medium,no-deblock-no-sao,0.199,0.184,0.239,4,0.85
+x265,medium,bframes3,0.211,0.181,0.253,4,0.9
+x265,medium,bframes0,0.198,0.155,0.236,4,0.84

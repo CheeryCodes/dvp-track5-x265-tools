@@ -1,0 +1,18 @@
+ffmpeg -y -hide_banner -i /content/drive/MyDrive/dvp_project/results/E2/bitstreams/svtav1_4_baseline_HoneyBee_qp44.ivf -frames:v 64 -f rawvideo -pix_fmt yuv420p /content/work/dec.yuv
+
+
+Input #0, ivf, from '/content/drive/MyDrive/dvp_project/results/E2/bitstreams/svtav1_4_baseline_HoneyBee_qp44.ivf':
+  Duration: 00:00:00.53, start: 0.000000, bitrate: 1295 kb/s
+  Stream #0:0: Video: av1 (libdav1d) (Main) (AV01 / 0x31305641), yuv420p(tv), 1920x1080 [SAR 1:1 DAR 16:9], 120 fps, 120 tbr, 120 tbn
+Stream mapping:
+  Stream #0:0 -> #0:0 (av1 (libdav1d) -> rawvideo (native))
+Press [q] to stop, [?] for help
+Output #0, rawvideo, to '/content/work/dec.yuv':
+  Metadata:
+    encoder         : Lavf63.21.100
+  Stream #0:0: Video: rawvideo (I420 / 0x30323449), yuv420p(tv, progressive), 1920x1080 [SAR 1:1 DAR 16:9], q=2-31, 2985984 kb/s, 120 fps, 120 tbn
+    Metadata:
+      encoder         : Lavc63.28.100 rawvideo
+frame=   44 fps=0.0 q=-0.0 size=  130560KiB time=00:00:00.38 bitrate=2790126.4kbits/s speed=0.764x elapsed=0:00:00.50    
+[out#0/rawvideo @ 0x5a412ece3cc0] video:194400KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.000000%
+frame=   64 fps=0.0 q=-0.0 Lsize=  194400KiB time=00:00:00.53 bitrate=2985985.9kbits/s speed=0.722x elapsed=0:00:00.73    

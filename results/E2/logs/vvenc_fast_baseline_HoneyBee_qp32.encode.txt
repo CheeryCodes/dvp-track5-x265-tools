@@ -1,0 +1,26 @@
+/usr/local/bin/vvencapp -i /content/drive/MyDrive/dvp_project/data/HoneyBee_1920x1080_120fps_64f.yuv -s 1920x1080 -c yuv420 -r 120 -f 64 --preset fast -q 32 --qpa 0 -ip 64 -t 2 -o /content/drive/MyDrive/dvp_project/results/E2/bitstreams/vvenc_fast_baseline_HoneyBee_qp32.266
+
+vvencapp: VVenC, the Fraunhofer H.266/VVC Encoder, version 1.14.0 [Linux][GCC 13.3.0][64 bit][SIMD=AVX2]
+vvenc [info]: Input File                             : /content/drive/MyDrive/dvp_project/data/HoneyBee_1920x1080_120fps_64f.yuv
+vvenc [info]: Bitstream File                         : /content/drive/MyDrive/dvp_project/results/E2/bitstreams/vvenc_fast_baseline_HoneyBee_qp32.266
+vvenc [info]: Real Format                            : 1920x1080  yuv420p  120 Hz  SDR  64 frames
+vvenc [info]: Frames                                 : encode 64 frames 
+vvenc [info]: Internal format                        : 1920x1080  120 Hz  SDR
+vvenc [info]: Threads                                : 2  (parallel frames: 2)
+vvenc [info]: Rate control                           : QP 32
+vvenc [info]: Perceptual optimization                : Disabled
+vvenc [info]: Intra period (keyframe)                : 64
+vvenc [info]: Decoding refresh type                  : CRA
+
+vvenc [info]: stats: 100.0% frame= 64/64 fps=   1.6 avg_fps=   1.6 bitrate=   946.20 kbps avg_bitrate=   946.20 kbps elapsed= 00h:00m:41s left= 00h:00m:00s    
+
+vvenc [info]: stats summary: frame= 64/64 avg_fps= 1.6 avg_bitrate= 946.20 kbps
+vvenc [info]: stats summary: frame I:  1, kbps: 50074.56, AvgQP: 27.00
+vvenc [info]: stats summary: frame P:  0, kbps:      nan, AvgQP: nan
+vvenc [info]: stats summary: frame B: 63, kbps:   166.38, AvgQP: 39.32
+
+
+vvenc [info]:	Total Frames |   Bitrate     Y-PSNR    U-PSNR    V-PSNR    YUV-PSNR   
+vvenc [info]:	       64    a     946.2000   41.5638   41.6860   42.8243   41.7701
+vvencapp [info]: Total Time: 40.210 sec. Fps(avg): 1.592 encoded Frames 64
+

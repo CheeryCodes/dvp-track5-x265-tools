@@ -1,0 +1,27 @@
+ffmpeg -y -hide_banner -i /content/drive/MyDrive/dvp_project/results/E2/bitstreams/vvenc_fast_baseline_Bosphorus_qp27.266 -frames:v 64 -f rawvideo -pix_fmt yuv420p10le /content/work/dec.yuv
+
+
+Input #0, vvc, from '/content/drive/MyDrive/dvp_project/results/E2/bitstreams/vvenc_fast_baseline_Bosphorus_qp27.266':
+  Duration: N/A, bitrate: N/A
+  Stream #0:0: Video: vvc (Main 10), yuv420p10le(tv), 1920x1080, 25 fps, 120 tbr, 1200k tbn
+Stream mapping:
+  Stream #0:0 -> #0:0 (vvc (native) -> rawvideo (native))
+Press [q] to stop, [?] for help
+Output #0, rawvideo, to '/content/work/dec.yuv':
+  Metadata:
+    encoder         : Lavf63.21.100
+  Stream #0:0: Video: rawvideo (Y3[11][10] / 0xA0B3359), yuv420p10le(tv, progressive), 1920x1080, q=2-31, 3732480 kb/s, 120 fps, 120 tbn
+    Metadata:
+      encoder         : Lavc63.28.100 rawvideo
+frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:00.50    
+frame=    7 fps=6.9 q=-0.0 size=   36352KiB time=00:00:00.06 bitrate=4466911.4kbits/s speed=0.0662x elapsed=0:00:01.00    
+frame=   13 fps=8.6 q=-0.0 size=   72704KiB time=00:00:00.10 bitrate=5497781.5kbits/s speed=0.0718x elapsed=0:00:01.50    
+frame=   19 fps=9.5 q=-0.0 size=  109312KiB time=00:00:00.15 bitrate=5655699.7kbits/s speed=0.0788x elapsed=0:00:02.00    
+frame=   26 fps= 10 q=-0.0 size=  151808KiB time=00:00:00.21 bitrate=5739734.9kbits/s speed=0.0862x elapsed=0:00:02.51    
+frame=   29 fps=9.6 q=-0.0 size=  169984KiB time=00:00:00.24 bitrate=5762098.0kbits/s speed=0.0801x elapsed=0:00:03.01    
+frame=   36 fps= 10 q=-0.0 size=  212480KiB time=00:00:00.30 bitrate=5802120.5kbits/s speed=0.0853x elapsed=0:00:03.51    
+frame=   42 fps= 10 q=-0.0 size=  248832KiB time=00:00:00.35 bitrate=5824090.7kbits/s speed=0.0871x elapsed=0:00:04.01    
+frame=   48 fps= 11 q=-0.0 size=  285440KiB time=00:00:00.40 bitrate=5845811.2kbits/s speed=0.0885x elapsed=0:00:04.51    
+frame=   55 fps= 11 q=-0.0 size=  327936KiB time=00:00:00.45 bitrate=5861353.5kbits/s speed=0.0912x elapsed=0:00:05.02    
+[out#0/rawvideo @ 0x5a4f4ac04e00] video:388800KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.000000%
+frame=   64 fps= 12 q=-0.0 Lsize=  388800KiB time=00:00:00.53 bitrate=5971971.7kbits/s speed=0.103x elapsed=0:00:05.17    

@@ -1,0 +1,76 @@
+ffmpeg -y -hide_banner -f rawvideo -pix_fmt yuv420p -s 1920x1080 -r 120 -i /content/drive/MyDrive/dvp_project/data/Jockey_1920x1080_120fps_64f.yuv -frames:v 64 -c:v libx265 -preset medium -x265-params qp=27:bframes=7:b-adapt=0:b-pyramid=1:keyint=64:min-keyint=64:no-open-gop=1:scenecut=0:no-deblock=1 -f hevc /content/drive/MyDrive/dvp_project/results/E3/bitstreams/x265_medium_no-deblock_Jockey_qp27.hevc
+
+
+[in#0/rawvideo @ 0x5a802039c140] Stream #0: not enough frames to estimate rate; consider increasing probesize
+[in#0/rawvideo @ 0x5a802039c140] Estimating duration from bitrate, this may be inaccurate
+Input #0, rawvideo, from '/content/drive/MyDrive/dvp_project/data/Jockey_1920x1080_120fps_64f.yuv':
+  Duration: 00:00:00.53, start: 0.000000, bitrate: 2985985 kb/s
+  Stream #0:0: Video: rawvideo (I420 / 0x30323449), yuv420p, 1920x1080, 2985984 kb/s, 120 tbr, 120 tbn
+Stream mapping:
+  Stream #0:0 -> #0:0 (rawvideo (native) -> hevc (libx265))
+Press [q] to stop, [?] for help
+x265 [info]: HEVC encoder version 4.3+115-217c4f9b
+x265 [info]: build info [Linux][GCC 16.2.0][64 bit] 8bit+10bit+12bit
+x265 [info]: using cpu capabilities: MMX2 SSE2Fast LZCNT SSSE3 SSE4.2 AVX FMA3 BMI2 AVX2
+x265 [info]: Main profile, Level-5 (Main tier)
+x265 [info]: Thread pool created using 2 threads
+x265 [info]: frame threads / pool features       : 1 / wpp(17 rows)
+x265 [info]: Slices                              : 1
+x265 [info]: Coding QT: max CU size, min CU size : 64 / 8
+x265 [info]: Residual QT: max TU size, max depth : 32 / 1 inter / 1 intra
+x265 [info]: ME / range / subpel / merge         : hex / 57 / 2 / 3
+x265 [info]: Lookahead / bframes / badapt        : 20 / 7 / 0
+x265 [info]: b-pyramid / weightp / weightb       : 1 / 1 / 0
+x265 [info]: References / ref-limit  cu / depth  : 3 / off / on
+x265 [info]: Rate Control                        : CQP-27
+x265 [info]: tools: rd=3 psy-rd=2.00 early-skip rskip mode=1 signhide tmvp
+x265 [info]: tools: b-intra strong-intra-smoothing lslices=6 sao
+Output #0, hevc, to '/content/drive/MyDrive/dvp_project/results/E3/bitstreams/x265_medium_no-deblock_Jockey_qp27.hevc':
+  Metadata:
+    encoder         : Lavf63.21.100
+  Stream #0:0: Video: hevc, yuv420p(tv, progressive), 1920x1080, q=2-31, 120 fps, 120 tbn
+    Metadata:
+      encoder         : Lavc63.28.100 libx265
+    Side data:
+      CPB properties: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A
+frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:00.50    
+frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:01.00    
+frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:01.50    
+frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:02.00    
+frame=    2 fps=0.8 q=27.0 size=      77KiB time=00:00:00.00 bitrate=N/A speed=   0x elapsed=0:00:02.50    
+frame=    6 fps=2.0 q=29.0 size=     111KiB time=00:00:00.03 bitrate=27301.7kbits/s speed=0.0111x elapsed=0:00:03.00    
+frame=    9 fps=2.6 q=29.0 size=     124KiB time=00:00:00.05 bitrate=17414.4kbits/s speed=0.0166x elapsed=0:00:03.50    
+frame=   10 fps=2.5 q=27.0 size=     128KiB time=00:00:00.06 bitrate=15762.9kbits/s speed=0.0167x elapsed=0:00:04.00    
+frame=   14 fps=3.1 q=29.0 size=     165KiB time=00:00:00.10 bitrate=13545.1kbits/s speed=0.0222x elapsed=0:00:04.50    
+frame=   17 fps=3.4 q=29.0 size=     179KiB time=00:00:00.12 bitrate=11700.0kbits/s speed=0.025x elapsed=0:00:05.00    
+frame=   18 fps=3.3 q=27.0 size=     183KiB time=00:00:00.13 bitrate=11219.8kbits/s speed=0.0242x elapsed=0:00:05.50    
+frame=   21 fps=3.5 q=29.0 size=     216KiB time=00:00:00.15 bitrate=11178.1kbits/s speed=0.0264x elapsed=0:00:06.00    
+frame=   24 fps=3.7 q=29.0 size=     229KiB time=00:00:00.18 bitrate=10239.2kbits/s speed=0.0282x elapsed=0:00:06.50    
+frame=   26 fps=3.7 q=27.0 size=     238KiB time=00:00:00.20 bitrate=9753.0kbits/s speed=0.0285x elapsed=0:00:07.00    
+frame=   29 fps=3.9 q=29.0 size=     256KiB time=00:00:00.22 bitrate=9320.7kbits/s speed=0.03x elapsed=0:00:07.50    
+frame=   32 fps=4.0 q=29.0 size=     256KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:08.00    
+frame=   34 fps=4.0 q=27.0 size=     256KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:08.50    
+frame=   36 fps=4.0 q=29.0 size=     256KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:09.00    
+frame=   40 fps=4.2 q=29.0 size=     256KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:09.50    
+frame=   41 fps=4.1 q=29.0 size=     256KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:10.00    
+frame=   44 fps=4.2 q=29.0 size=     256KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:10.50    
+frame=   47 fps=4.3 q=29.0 size=     256KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:11.00    
+frame=   49 fps=4.3 q=29.0 size=     256KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:11.50    
+frame=   50 fps=4.2 q=27.0 size=     256KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:12.01    
+frame=   51 fps=4.1 q=28.0 size=     256KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:12.51    
+frame=   53 fps=4.1 q=29.0 size=     256KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:13.01    
+frame=   55 fps=4.1 q=29.0 size=     256KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:13.51    
+frame=   56 fps=4.0 q=29.0 size=     256KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:14.01    
+frame=   57 fps=3.9 q=29.0 size=     256KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:14.51    
+frame=   58 fps=3.9 q=27.0 size=     256KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:15.01    
+frame=   60 fps=3.9 q=29.0 size=     256KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:15.51    
+frame=   61 fps=3.8 q=29.0 size=     512KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:16.01    
+frame=   63 fps=3.8 q=29.0 size=     512KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:16.51    
+[out#0/hevc @ 0x5a80203a7100] video:534KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.000000%
+frame=   64 fps=3.9 q=29.0 Lsize=     534KiB time=00:00:00.51 bitrate=8467.8kbits/s speed=0.0313x elapsed=0:00:16.52    
+x265 [info]: frame I:      1, Avg QP:24.00  kb/s: 73059.84
+x265 [info]: frame P:      8, Avg QP:27.00  kb/s: 20059.20
+x265 [info]: frame B:     55, Avg QP:28.85  kb/s: 5254.76 
+x265 [info]: Weighted P-Frames: Y:0.0% UV:0.0%
+
+encoded 64 frames in 16.51s (3.88 fps), 8164.77 kb/s, Avg QP:28.55

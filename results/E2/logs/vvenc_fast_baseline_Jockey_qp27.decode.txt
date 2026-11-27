@@ -1,0 +1,23 @@
+ffmpeg -y -hide_banner -i /content/drive/MyDrive/dvp_project/results/E2/bitstreams/vvenc_fast_baseline_Jockey_qp27.266 -frames:v 64 -f rawvideo -pix_fmt yuv420p10le /content/work/dec.yuv
+
+
+Input #0, vvc, from '/content/drive/MyDrive/dvp_project/results/E2/bitstreams/vvenc_fast_baseline_Jockey_qp27.266':
+  Duration: N/A, bitrate: N/A
+  Stream #0:0: Video: vvc (Main 10), yuv420p10le(tv), 1920x1080, 25 fps, 120 tbr, 1200k tbn
+Stream mapping:
+  Stream #0:0 -> #0:0 (vvc (native) -> rawvideo (native))
+Press [q] to stop, [?] for help
+Output #0, rawvideo, to '/content/work/dec.yuv':
+  Metadata:
+    encoder         : Lavf63.21.100
+  Stream #0:0: Video: rawvideo (Y3[11][10] / 0xA0B3359), yuv420p10le(tv, progressive), 1920x1080, q=2-31, 3732480 kb/s, 120 fps, 120 tbn
+    Metadata:
+      encoder         : Lavc63.28.100 rawvideo
+frame=    2 fps=0.0 q=-0.0 size=    5888KiB time=00:00:00.01 bitrate=2894011.9kbits/s speed=0.0333x elapsed=0:00:00.50    
+frame=   13 fps= 13 q=-0.0 size=   72704KiB time=00:00:00.10 bitrate=5497781.5kbits/s speed=0.108x elapsed=0:00:01.00    
+frame=   24 fps= 16 q=-0.0 size=  139520KiB time=00:00:00.20 bitrate=5486158.4kbits/s speed=0.139x elapsed=0:00:01.50    
+frame=   33 fps= 16 q=-0.0 size=  194304KiB time=00:00:00.27 bitrate=5788139.5kbits/s speed=0.137x elapsed=0:00:02.00    
+frame=   45 fps= 18 q=-0.0 size=  267264KiB time=00:00:00.37 bitrate=5838471.2kbits/s speed=0.15x elapsed=0:00:02.50    
+frame=   55 fps= 18 q=-0.0 size=  327936KiB time=00:00:00.45 bitrate=5861353.5kbits/s speed=0.153x elapsed=0:00:03.00    
+[out#0/rawvideo @ 0x59c314131040] video:388800KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.000000%
+frame=   64 fps= 20 q=-0.0 Lsize=  388800KiB time=00:00:00.53 bitrate=5971971.7kbits/s speed=0.17x elapsed=0:00:03.14    

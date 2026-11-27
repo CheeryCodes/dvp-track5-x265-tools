@@ -1,0 +1,19 @@
+ffmpeg -y -hide_banner -i /content/drive/MyDrive/dvp_project/results/E3/bitstreams/x265_medium_bframes0_Beauty_qp32.hevc -frames:v 64 -f rawvideo -pix_fmt yuv420p /content/work/dec.yuv
+
+
+Input #0, hevc, from '/content/drive/MyDrive/dvp_project/results/E3/bitstreams/x265_medium_bframes0_Beauty_qp32.hevc':
+  Duration: N/A, bitrate: N/A
+  Stream #0:0: Video: hevc (Main), yuv420p(tv), 1920x1080, 25 fps, 120 tbr, 1200k tbn
+Stream mapping:
+  Stream #0:0 -> #0:0 (hevc (native) -> rawvideo (native))
+Press [q] to stop, [?] for help
+Output #0, rawvideo, to '/content/work/dec.yuv':
+  Metadata:
+    encoder         : Lavf63.21.100
+  Stream #0:0: Video: rawvideo (I420 / 0x30323449), yuv420p(tv, progressive), 1920x1080, q=2-31, 2985984 kb/s, 120 fps, 120 tbn
+    Metadata:
+      encoder         : Lavc63.28.100 rawvideo
+frame=   23 fps=0.0 q=-0.0 size=   66816KiB time=00:00:00.20 bitrate=2736783.4kbits/s speed=0.398x elapsed=0:00:00.50    
+frame=   45 fps= 45 q=-0.0 size=  133632KiB time=00:00:00.37 bitrate=2919235.6kbits/s speed=0.374x elapsed=0:00:01.00    
+[out#0/rawvideo @ 0x580fb9b2d700] video:194400KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.000000%
+frame=   64 fps= 48 q=-0.0 Lsize=  194400KiB time=00:00:00.53 bitrate=2985985.9kbits/s speed=0.401x elapsed=0:00:01.33    

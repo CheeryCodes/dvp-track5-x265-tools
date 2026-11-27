@@ -1,0 +1,14 @@
+experiment,encoder,preset,seq,qp,frames,kbps,psnr_y,psnr_u,psnr_v,psnr_yuv,vmaf,enc_sec,sec_per_frame,threads,bitstream
+CAL,svtav1,5,Beauty,40,64,3919.995,38.5184,39.2016,41.323,38.9544,77.5898,28.4816,0.445,2,bitstreams/svtav1_5_Beauty_qp40.ivf
+CAL,svtav1,6,Beauty,40,64,4026.09,38.5178,39.1942,41.3147,38.952,77.6609,18.2939,0.2858,2,bitstreams/svtav1_6_Beauty_qp40.ivf
+CAL,svtav1,7,Beauty,40,64,4138.155,38.4731,39.1802,41.2903,38.9137,77.0657,16.6593,0.2603,2,bitstreams/svtav1_7_Beauty_qp40.ivf
+CAL,svtav1,8,Beauty,40,64,4793.52,38.4829,39.0382,41.2304,38.8958,77.0501,5.0205,0.0784,2,bitstreams/svtav1_8_Beauty_qp40.ivf
+CAL,svtav1,9,Beauty,40,64,4884.015,38.382,38.9798,41.2041,38.8095,78.2977,3.1494,0.0492,2,bitstreams/svtav1_9_Beauty_qp40.ivf
+CAL,svtav1,10,Beauty,40,64,4736.88,38.1655,38.9547,41.1702,38.6397,75.9985,2.8052,0.0438,2,bitstreams/svtav1_10_Beauty_qp40.ivf
+CAL,svtav1,5,Beauty,20,64,60517.995,40.2421,40.0855,41.9846,40.4404,90.1264,17.9112,0.2799,2,bitstreams/svtav1_5_Beauty_qp20.ivf
+CAL,svtav1,5,Beauty,26,64,21661.545,39.536,39.4456,41.6217,39.7854,87.8348,27.7156,0.4331,2,bitstreams/svtav1_5_Beauty_qp26.ivf
+CAL,svtav1,5,Beauty,32,64,8296.59,39.112,39.3073,41.4907,39.4338,84.4515,29.405,0.4595,2,bitstreams/svtav1_5_Beauty_qp32.ivf
+CAL,svtav1,5,Beauty,38,64,4724.19,38.683,39.2278,41.37,39.087,79.6023,18.7538,0.293,2,bitstreams/svtav1_5_Beauty_qp38.ivf
+CAL,svtav1,5,Beauty,44,64,2766.885,38.1414,39.1425,41.2184,38.6511,73.2173,14.3249,0.2238,2,bitstreams/svtav1_5_Beauty_qp44.ivf
+CAL,svtav1,5,Beauty,50,64,1614.285,37.5025,39.0295,41.0258,38.1338,65.0651,15.79,0.2467,2,bitstreams/svtav1_5_Beauty_qp50.ivf
+CAL,svtav1,5,Beauty,56,64,915.03,36.7018,38.9122,40.7977,37.4901,55.3332,19.8681,0.3104,2,bitstreams/svtav1_5_Beauty_qp56.ivf

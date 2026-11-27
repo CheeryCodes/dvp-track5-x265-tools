@@ -1,0 +1,82 @@
+ffmpeg -y -hide_banner -f rawvideo -pix_fmt yuv420p -s 1920x1080 -r 120 -i /content/drive/MyDrive/dvp_project/data/Bosphorus_1920x1080_120fps_64f.yuv -frames:v 64 -c:v libsvtav1 -preset 5 -svtav1-params rc=0:qp=20:aq-mode=0:keyint=64:scd=0 -f ivf /content/drive/MyDrive/dvp_project/results/E1/bitstreams/svtav1_5_Bosphorus_qp20.ivf
+
+
+[in#0/rawvideo @ 0x5c9f6da6a1c0] Stream #0: not enough frames to estimate rate; consider increasing probesize
+[in#0/rawvideo @ 0x5c9f6da6a1c0] Estimating duration from bitrate, this may be inaccurate
+Input #0, rawvideo, from '/content/drive/MyDrive/dvp_project/data/Bosphorus_1920x1080_120fps_64f.yuv':
+  Duration: 00:00:00.53, start: 0.000000, bitrate: 2985985 kb/s
+  Stream #0:0: Video: rawvideo (I420 / 0x30323449), yuv420p, 1920x1080, 2985984 kb/s, 120 tbr, 120 tbn
+Stream mapping:
+  Stream #0:0 -> #0:0 (rawvideo (native) -> av1 (libsvtav1))
+Press [q] to stop, [?] for help
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v4.2.0-210-gf2c3fb786
+Svt[info]: SVT [build]  :	GCC 16.2.0	 64 bit
+Svt[info]: LIB Build date: Oct 31 2026 21:09:52
+Svt[info]: -------------------------------------------
+Svt[warn]: TPL is disabled for aq_mode 0
+Svt[info]: Level of Parallelism: 2
+Svt[info]: Number of PPCS 41
+Svt[info]: [asm level on system : up to avx2]
+Svt[info]: [asm level selected : up to avx2]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier Main	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 1920 / 1080 / 120 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 5 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 64 / 32 / key frame
+Svt[info]: SVT [config]: BRC mode / CQP Assignment 					: CQP / 20.00 
+Svt[info]: SVT [config]: AQ mode / Variance Boost 					: 0 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 				: 0 / 0
+Svt[info]: SVT [config]: QP scale compress strength 					: 0
+Svt[info]: -------------------------------------------
+Svt[warn]: Failed to set thread priority: Invalid argument
+Output #0, ivf, to '/content/drive/MyDrive/dvp_project/results/E1/bitstreams/svtav1_5_Bosphorus_qp20.ivf':
+  Metadata:
+    encoder         : Lavf63.18.100
+  Stream #0:0: Video: av1 (AV01 / 0x31305641), yuv420p(tv, progressive), 1920x1080, q=2-31, 120 fps, 120 tbn
+    Metadata:
+      encoder         : Lavc63.26.100 libsvtav1
+frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:00.50    
+frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:01.00    
+frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:01.50    
+frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:02.00    
+frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:02.50    
+frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:03.00    
+frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:03.50    
+frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:04.02    
+frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:04.52    
+frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:05.02    
+frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:05.52    
+frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:06.02    
+frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:06.52    
+frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:07.02    
+frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:07.52    
+frame=    1 fps=0.1 q=4.0 size=       0KiB time=00:00:00.00 bitrate=N/A speed=   0x elapsed=0:00:08.02    
+frame=    1 fps=0.1 q=4.0 size=       0KiB time=00:00:00.00 bitrate=N/A speed=   0x elapsed=0:00:08.52    
+frame=    2 fps=0.2 q=20.0 size=     242KiB time=00:00:00.00 bitrate=237584.5kbits/s speed=0.000923x elapsed=0:00:09.02    
+frame=    6 fps=0.6 q=20.0 size=     512KiB time=00:00:00.04 bitrate=100662.5kbits/s speed=0.00437x elapsed=0:00:09.52    
+frame=   10 fps=1.0 q=20.0 size=     512KiB time=00:00:00.07 bitrate=55924.1kbits/s speed=0.00748x elapsed=0:00:10.02    
+frame=   14 fps=1.3 q=20.0 size=     512KiB time=00:00:00.10 bitrate=38716.8kbits/s speed=0.0103x elapsed=0:00:10.52    
+frame=   17 fps=1.5 q=7.0 size=     512KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:11.02    
+frame=   25 fps=2.2 q=16.0 size=     512KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:11.52    
+frame=   29 fps=2.4 q=17.0 size=     768KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:12.02    
+frame=   33 fps=2.6 q=5.0 size=     768KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:12.53    
+frame=   33 fps=2.5 q=5.0 size=     768KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:13.03    
+frame=   33 fps=2.4 q=5.0 size=     768KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:13.53    
+frame=   37 fps=2.6 q=17.0 size=     768KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:14.03    
+frame=   41 fps=2.8 q=14.0 size=     768KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:14.53    
+frame=   47 fps=3.1 q=19.0 size=    1024KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:15.03    
+frame=   49 fps=3.2 q=7.0 size=    1024KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:15.53    
+frame=   49 fps=3.1 q=7.0 size=    1024KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:16.03    
+frame=   49 fps=3.0 q=7.0 size=    1024KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:16.54    
+frame=   53 fps=3.1 q=14.0 size=    1024KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:17.04    
+frame=   55 fps=3.1 q=17.0 size=    1024KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:17.55    
+frame=   57 fps=3.2 q=7.0 size=    1024KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:18.05    
+frame=   57 fps=3.1 q=7.0 size=    1024KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:18.55    
+frame=   57 fps=3.0 q=7.0 size=    1024KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:19.05    
+frame=   59 fps=3.0 q=14.0 size=    1280KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:19.56    
+frame=   61 fps=3.0 q=7.0 size=    1280KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:20.06    
+frame=   61 fps=3.0 q=7.0 size=    1280KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:20.56    
+[out#0/ivf @ 0x5c9f6da75200] video:1394KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.056043%
+frame=   64 fps=3.1 q=20.0 Lsize=    1395KiB time=00:00:00.52 bitrate=21764.1kbits/s speed=0.0252x elapsed=0:00:20.80    

@@ -1,0 +1,3 @@
+encoder,bdrate_psnr_y_%,bdrate_psnr_yuv_%,bdrate_vmaf_%,bdpsnr_yuv_dB,time_x_x265
+svtav1,-39.2,-43.92,-36.63,1.01,1.23
+vvenc,-59.34,-61.95,-57.73,1.93,10.78

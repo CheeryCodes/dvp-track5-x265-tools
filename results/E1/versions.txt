@@ -1,0 +1,5 @@
+ffmpeg: ffmpeg version N-128406-g1fe6854fd9-20261104 Copyright (c) 2000-2026 the FFmpeg developers
+x265: x265 [info]: HEVC encoder version 4.3+73-5143a2a0
+svtav1: Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v4.2.0-210-gf2c3fb786
+vvenc: vvencapp version 1.14.0
+cpu_threads: 2

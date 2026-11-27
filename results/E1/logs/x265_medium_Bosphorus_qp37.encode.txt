@@ -1,0 +1,55 @@
+ffmpeg -y -hide_banner -f rawvideo -pix_fmt yuv420p -s 1920x1080 -r 120 -i /content/drive/MyDrive/dvp_project/data/Bosphorus_1920x1080_120fps_64f.yuv -frames:v 64 -c:v libx265 -preset medium -x265-params qp=37:bframes=7:b-adapt=0:b-pyramid=1:keyint=64:min-keyint=64:no-open-gop=1:scenecut=0 -f hevc /content/drive/MyDrive/dvp_project/results/E1/bitstreams/x265_medium_Bosphorus_qp37.hevc
+
+
+[in#0/rawvideo @ 0x5bc3257cf200] Stream #0: not enough frames to estimate rate; consider increasing probesize
+[in#0/rawvideo @ 0x5bc3257cf200] Estimating duration from bitrate, this may be inaccurate
+Input #0, rawvideo, from '/content/drive/MyDrive/dvp_project/data/Bosphorus_1920x1080_120fps_64f.yuv':
+  Duration: 00:00:00.53, start: 0.000000, bitrate: 2985985 kb/s
+  Stream #0:0: Video: rawvideo (I420 / 0x30323449), yuv420p, 1920x1080, 2985984 kb/s, 120 tbr, 120 tbn
+Stream mapping:
+  Stream #0:0 -> #0:0 (rawvideo (native) -> hevc (libx265))
+Press [q] to stop, [?] for help
+x265 [info]: HEVC encoder version 4.3+73-5143a2a0
+x265 [info]: build info [Linux][GCC 16.2.0][64 bit] 8bit+10bit+12bit
+x265 [info]: using cpu capabilities: MMX2 SSE2Fast LZCNT SSSE3 SSE4.2 AVX FMA3 BMI2 AVX2
+x265 [info]: Main profile, Level-5 (Main tier)
+x265 [info]: Thread pool created using 2 threads
+x265 [info]: frame threads / pool features       : 1 / wpp(17 rows)
+x265 [info]: Slices                              : 1
+x265 [info]: Coding QT: max CU size, min CU size : 64 / 8
+x265 [info]: Residual QT: max TU size, max depth : 32 / 1 inter / 1 intra
+x265 [info]: ME / range / subpel / merge         : hex / 57 / 2 / 3
+x265 [info]: Lookahead / bframes / badapt        : 20 / 7 / 0
+x265 [info]: b-pyramid / weightp / weightb       : 1 / 1 / 0
+x265 [info]: References / ref-limit  cu / depth  : 3 / off / on
+x265 [info]: Rate Control                        : CQP-37
+x265 [info]: tools: rd=3 psy-rd=2.00 early-skip rskip mode=1 signhide tmvp
+x265 [info]: tools: b-intra strong-intra-smoothing lslices=6 deblock sao
+Output #0, hevc, to '/content/drive/MyDrive/dvp_project/results/E1/bitstreams/x265_medium_Bosphorus_qp37.hevc':
+  Metadata:
+    encoder         : Lavf63.18.100
+  Stream #0:0: Video: hevc, yuv420p(tv, progressive), 1920x1080, q=2-31, 120 fps, 120 tbn
+    Metadata:
+      encoder         : Lavc63.26.100 libx265
+    Side data:
+      CPB properties: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A
+frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:00.50    
+frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:01.00    
+frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:01.50    
+frame=    3 fps=1.5 q=38.0 size=      34KiB time=00:00:00.00 bitrate=33837.5kbits/s speed=0.00416x elapsed=0:00:02.00    
+frame=   10 fps=4.0 q=37.0 size=      38KiB time=00:00:00.06 bitrate=4632.1kbits/s speed=0.0266x elapsed=0:00:02.50    
+frame=   17 fps=5.7 q=39.0 size=      47KiB time=00:00:00.12 bitrate=3104.8kbits/s speed=0.0416x elapsed=0:00:03.00    
+frame=   25 fps=7.1 q=39.0 size=      58KiB time=00:00:00.19 bitrate=2466.3kbits/s speed=0.0547x elapsed=0:00:03.50    
+frame=   32 fps=8.0 q=39.0 size=      67KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:04.00    
+frame=   39 fps=8.7 q=39.0 size=      77KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:04.50    
+frame=   46 fps=9.2 q=39.0 size=      87KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:05.00    
+frame=   54 fps=9.8 q=39.0 size=      97KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:05.50    
+frame=   62 fps= 10 q=39.0 size=     107KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:06.00    
+[out#0/hevc @ 0x5bc3257da240] video:108KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.000000%
+frame=   64 fps= 11 q=39.0 Lsize=     108KiB time=00:00:00.51 bitrate=1711.8kbits/s speed=0.0848x elapsed=0:00:06.09    
+x265 [info]: frame I:      1, Avg QP:34.00  kb/s: 26418.24
+x265 [info]: frame P:      8, Avg QP:37.00  kb/s: 5820.12 
+x265 [info]: frame B:     55, Avg QP:38.85  kb/s: 558.30  
+x265 [info]: Weighted P-Frames: Y:0.0% UV:0.0%
+
+encoded 64 frames in 6.08s (10.53 fps), 1620.09 kb/s, Avg QP:38.55
